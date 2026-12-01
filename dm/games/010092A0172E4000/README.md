@@ -1,4 +1,4 @@
-<!-- PEANUTS: Peanuts-only provisional profile; Mac bring-up evidence and limits. -->
+<!-- PEANUTS: Peanuts-only provisional profile; Mac and Android bring-up evidence and limits. -->
 # It Takes Two (`010092A0172E4000`)
 
 Package version v131072 (1.0.2 with both DLC), SDK 13, Unreal Engine 4, Wwise. The display version was not in the survey. Provisional profile; the table has 32,118 shader keys. Local split-screen co-op reaches gameplay on the Mac host at 30 fps: player 2 joins on the Play Local screen, each player picks a character, and after the prologue each controller moves only its own character, with one camera per player.
@@ -13,6 +13,10 @@ The game's shaders are Oodle-compressed inside its paks. The tables were made fr
 | `sys_resource 0x5000000` | `game.tsv` | the NPDM declares 80 MB of system resource |
 | `DM_CTL` `p2 on` / `p2 <keys>` / `p2 off` | [`dm/host/hle_hid.c`](../../host/hle_hid.c) | connects player 2 with no physical controller and presses on that player's path, for the local co-op. A front end that reports its controllers again keeps the scripted player |
 
+## Android
+
+An Android pack (773 MB) builds from the decoded shaders. On an AYN Thor (Adreno 740, 16 GB, Android 13, the test app, Turnip T30, PurpleVK 26.3.0-devel) local co-op with two controllers works. A run on 2026-11-30 lasted about 80 minutes with no crash and held 60 fps, about 695 draws a frame. The phone gave the 64 GB alias for that run.
+
 ## Open
 
-An Android pack (773 MB) builds with the decoded shaders; it has not run on a phone. Whether a phone can give the 64 GB alias is not checked. What the alias region holds after the opening is not measured. iOS is not brought up.
+What the alias region holds after the opening is not measured. The system driver was not tried. iOS is not brought up.

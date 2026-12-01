@@ -3378,7 +3378,7 @@ the release list (`peanuts/release-titles.txt`) or has a readiness row.
 - [Horizon Chase Turbo](../dm/games/01009EA00B714000/README.md) 2.1 (Unity 2018.4), three DLC: the title at 60 fps on the Mac; on the Thor (Turnip) the
   title and a race at 60 fps, the race's gantry sign as gray boxes.
 - [It Takes Two](../dm/games/010092A0172E4000/README.md) v131072 (Unreal Engine 4): local split-screen co-op at 30 fps on the Mac, through `DM_CTL`'s
-  `p2` lines (above). An Android pack builds; it has not run on a phone.
+  `p2` lines (above). On an AYN Thor (Turnip) two controllers play local co-op at 60 fps.
 
 | File | Hunks | Change | Marker |
 |---|---|---|---|
