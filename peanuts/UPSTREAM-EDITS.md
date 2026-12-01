@@ -3335,3 +3335,17 @@ view (Settings › Developer) shows the testers' toasts and the in-game menu's t
 | `android/app/src/main/java/dev/nxnative/android/MainActivity.java` | 1 | the ignored adb command's toast with Developer view only | `// PEANUTS:` |
 | `android/app/src/main/java/dev/nxnative/android/SidePanel.java` | 4 | the two "DM_CTL is off" notes, the cap line and the frame generation state (`DevView.panel`, `DevView.frameGen`) | `// PEANUTS:` |
 | `android/app/src/main/java/dev/nxnative/android/Lsfg.java` | 2 | "Not in this build" and the mode line through `DevView.panel` | `// PEANUTS:` / `/* PEANUTS */` |
+
+### DM_CTL drives another local player (2026-11-30, It Takes Two)
+
+`DM_CTL` lines could press only player 1's buttons, so a local co-op game could not be tested past its join screen without a second controller.
+`p<n> on` connects player n's controller with no physical one behind it, `p<n> <keys>[~hold]` presses on that player's path, and `p<n> off` lets it go.
+A front end that reports its controllers again (`dm_pad_players`) keeps the scripted players. It Takes Two's split-screen co-op was played on the Mac
+host this way: each player's input moves only its character. `dm/host/tests/t_hid.c` adds five checks (223 pass, also under ThreadSanitizer).
+
+| File | Hunks | Change | Marker |
+|---|---|---|---|
+| `dm/host/hle_hid.c` | 4 | the `p<n>` line in the `DM_CTL` comment and reader; `g_front_players` / `g_sc_players`, `players_apply`, `players_script` | `PEANUTS(upstream-candidate)`, `begin`/`end` |
+| `dm/host/tests/t_hid.c` | 2 | `p2_hold`; the `p2` checks | `PEANUTS(upstream-candidate)` |
+
+Upstream candidate: yes, for any local co-op game.
