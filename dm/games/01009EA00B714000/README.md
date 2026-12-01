@@ -5,7 +5,7 @@ Update 2.1, SDK 10.4.1, Unity 2018.4.27f1 IL2CPP, FMOD, three DLC. Provisional p
 
 ## Android
 
-On an AYN Thor (Adreno 740, Android 13, the test app, Turnip T30) the title screen and a San Francisco race hold 60 fps (2026-11-29). The overhead gantry sign in the race draws as plain gray boxes; the one on the title screen has its arrows.
+On an AYN Thor (Adreno 740, Android 13, the test app, Turnip T30) the title screen and a San Francisco race hold 60 fps (2026-11-29). The overhead gantry sign in the race draws as plain gray boxes; the one on the title screen has its arrows. On the phone's own Adreno driver (Qualcomm, driver `0x802a4035`, before 512.800) it holds 60 fps at about 51 draws a frame (2026-11-30). A race was not driven on that driver, so the gantry sign was not compared.
 
 Unity pauses the game while the app is not in front. Opening the launcher's control activity to press a button takes the focus and pauses it; lines appended to the `DM_CTL` file do not.
 
@@ -18,4 +18,4 @@ Unity pauses the game while the app is not in front. Opening the launcher's cont
 
 ## Open
 
-The gantry sign's gray boxes are not investigated. More than one race, the three DLC and the system driver are not tested. iOS is not brought up.
+The gantry sign's gray boxes are not investigated. More than one race and the three DLC are not tested. iOS is not brought up.

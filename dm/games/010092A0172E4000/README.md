@@ -15,8 +15,8 @@ The game's shaders are Oodle-compressed inside its paks. The tables were made fr
 
 ## Android
 
-An Android pack (773 MB) builds from the decoded shaders. On an AYN Thor (Adreno 740, 16 GB, Android 13, the test app, Turnip T30, PurpleVK 26.3.0-devel) local co-op with two controllers works. A run on 2026-11-30 lasted about 80 minutes with no crash and held 60 fps, about 695 draws a frame. The phone gave the 64 GB alias for that run.
+An Android pack (773 MB) builds from the decoded shaders. On an AYN Thor (Adreno 740, 16 GB, Android 13, the test app, Turnip T30, PurpleVK 26.3.0-devel) local co-op with two controllers works. A run on 2026-11-30 lasted about 80 minutes with no crash and held 60 fps, about 695 draws a frame. The phone gave the 64 GB alias for that run. On the phone's own Adreno driver (Qualcomm, driver `0x802a4035`, before 512.800) a short boot the same day reached the Unreal splash and then 60 fps at about 513 draws a frame, with no crash. That run was not played.
 
 ## Open
 
-What the alias region holds after the opening is not measured. The system driver was not tried. iOS is not brought up.
+What the alias region holds after the opening is not measured. Play on the system driver, past the splash, is not tested. iOS is not brought up.

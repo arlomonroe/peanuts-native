@@ -5,7 +5,7 @@ Update 1.0.2, SDK 8.2.1, Unity 2018.4.3f1 IL2CPP, FMOD. Provisional profile from
 
 ## Android
 
-On an AYN Thor (Adreno 740, Android 13, the test app, Turnip T30) the title screen holds 60 fps at four or five draws a frame. A press of A starts the opening cutscene, which plays with its subtitles at 60 fps (2026-11-29).
+On an AYN Thor (Adreno 740, Android 13, the test app, Turnip T30) the title screen holds 60 fps at four or five draws a frame. A press of A starts the opening cutscene, which plays with its subtitles at 60 fps (2026-11-29). On the phone's own Adreno driver (Qualcomm, driver `0x802a4035`, before 512.800) the same app holds 60 fps at five draws a frame (2026-11-30). Play past the cutscene was not repeated on that driver.
 
 ## What it needs
 
@@ -17,4 +17,4 @@ On an AYN Thor (Adreno 740, Android 13, the test app, Turnip T30) the title scre
 
 ## Open
 
-Play past the opening cutscene is not tested, nor the system driver. iOS is not brought up.
+Play past the opening cutscene is not tested. iOS is not brought up.
