@@ -5,7 +5,16 @@ Update 2.1, SDK 10.4.1, Unity 2018.4.27f1 IL2CPP, FMOD, three DLC. Provisional p
 
 ## Android
 
-On an AYN Thor (Adreno 740, Android 13, the test app, Turnip T30) the title screen and a San Francisco race hold 60 fps (2026-11-29). The overhead gantry sign in the race draws as plain gray boxes; the one on the title screen has its arrows. On the phone's own Adreno driver (Qualcomm, driver `0x802a4035`, before 512.800) it holds 60 fps at about 51 draws a frame (2026-11-30). A race was not driven on that driver, so the gantry sign was not compared.
+The profile offers one rate, the game's own 60, and that is the rate measured below. No other cap is offered.
+
+## Status
+
+Fresh pipeline cache, AYN Thor (Snapdragon 8 Gen 2, Adreno 740, 14.9 GiB, Android 13, the test app), 2026-12-01. Frame times are the SurfaceFlinger present intervals of the game's SurfaceView. The race is San Francisco, Grass Hills, with accelerate held.
+
+- Turnip T30 (Mr. Purple, PurpleVK 26.3.0-devel, driver ID 18, `0x6802063`). Title screen: 59.96 fps, median 16.68 ms, slowest 16.69 ms over 31.6 s. The race, about 103 mph: 59.97 fps, median 16.68 ms, slowest 16.68 ms over 41.9 s. The race timer advanced 40.9 game seconds in 41.6 wall seconds. The run wrote 111 prewarm keys.
+- System driver (Qualcomm Adreno Vulkan, driver ID 8, `0x802a4035`, before 512.800). Title screen: 59.96 fps, median 16.68 ms, slowest 16.69 ms over 26.6 s. The race, about 107 mph: 59.96 fps, median 16.68 ms, slowest 16.69 ms over 41.8 s. The race timer advanced 40.9 game seconds in 41.6 wall seconds. Peak RSS `VmHWM` was 1,385,748 kB (1.32 GiB). The run wrote 143 keys. The host set `DM_VK_PREWARM=0` on this driver.
+
+The overhead gantry sign draws as plain gray boxes on Turnip (2026-11-29); the sign on the title screen has its arrows. The system-driver race was not compared for that sign. An earlier system-driver boot held 60 fps at about 51 draws a frame (2026-11-30).
 
 Unity pauses the game while the app is not in front. Opening the launcher's control activity to press a button takes the focus and pauses it; lines appended to the `DM_CTL` file do not.
 
@@ -18,4 +27,4 @@ Unity pauses the game while the app is not in front. Opening the launcher's cont
 
 ## Open
 
-The gantry sign's gray boxes are not investigated. More than one race and the three DLC are not tested. The runs were at the game's own 60. Median and slowest frame time, game speed at other caps, and the memory peak were not recorded, and no run was kept for 10 minutes. iOS is not brought up.
+The gantry sign's gray boxes are not investigated, and the system-driver race was not compared for them. More than one race and the three DLC are not tested. The Turnip run's memory peak was not read. No run was kept for 10 minutes. iOS is not brought up.
