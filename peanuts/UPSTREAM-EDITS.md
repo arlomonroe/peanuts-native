@@ -3349,3 +3349,21 @@ host this way: each player's input moves only its character. `dm/host/tests/t_hi
 | `dm/host/tests/t_hid.c` | 2 | `p2_hold`; the `p2` checks | `PEANUTS(upstream-candidate)` |
 
 Upstream candidate: yes, for any local co-op game.
+
+### The masked complement jump written with XOR (2026-11-30, Bookbound Brigade)
+
+Bookbound Brigade 1.0.2 (Unity 2018.4) writes the Obra Dinn jump guard as `eor` / `and` / `cbz` / `eor` at `main+0xd8cfe4`, not `tst` / `b.eq` / `mvn`.
+`jump_masked_not` missed it and the jump stayed unresolved. `masked_eor_guard` reads that form, only after the older forms fail, with the same seven
+entries. `dm/tools/tests/test_jump_copies.py` `MaskedComplementXor` covers the site, wrong masks and keys, intervening writes, and edges into the guard.
+
+The file before it is kept as an equivalent (`dm/tools/rewriter_equiv/patch_nso.py.03993acbd679`), so packs of games without the guard stay up to date.
+`peanuts/tests/test_rewrite_forks.py` now checks the forks' equivalent (`patch_nso.py.e13378e630c8`) against that file without `in_forks`, and checks
+that `patch_nso.py` differs from it only inside the guard's span.
+
+| File | Hunks | Change | Marker |
+|---|---|---|---|
+| `dm/tools/patch_nso.py` | 2 | `masked_eor_guard`; `jump_masked_not` takes either guard | `PEANUTS(upstream-candidate) begin`/`end` |
+| `dm/tools/tests/test_jump_copies.py` | 2 | `masked_eor_guard` loaded; `MaskedComplementXor` | `PEANUTS(upstream-candidate)` |
+| `dm/tools/rewriter_equiv/patch_nso.py.03993acbd679` | new | the file before the guard | allow-listed in `peanuts/upstream-unmarked.txt` |
+
+Upstream candidate: yes, the recognizer is engine-generic.

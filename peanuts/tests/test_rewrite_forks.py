@@ -4,6 +4,7 @@ with stand-ins for what it uses. The results must be in_serial's, in order; a ch
 behind. Skipped where os.fork is missing (Windows). No game files."""
 import ast
 import ctypes
+import difflib
 import importlib.util
 import os
 import shutil
@@ -17,6 +18,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 SRC = (REPO / 'dm/tools/patch_nso.py').read_text(encoding='utf-8')
+BEFORE_XOR = REPO / 'dm/tools/rewriter_equiv/patch_nso.py.03993acbd679'   # the file before masked_eor_guard
 
 
 def borrowed(names, workers, os_=os):
@@ -247,15 +249,27 @@ class Wiring(unittest.TestCase):
         # nothing else: only then does a rewrite with it come out the same. main's PR #164 changed the rewriter under this branch (2026-11-20), and the file
         # kept here was still the one before #164: every pack rewritten before #164 would have counted as up to date, where main rewrites them. On dev 0.1.7
         # #177 changed it again (its second pass, 2590f2d2), and 0.1.7 with #290's allocator cuts: the file kept was main's at 54b9ce16, and on dev 0.1.8 #481 changed the rewriter again (its worker processes on Windows) and keeps main's file as its own equivalent, so the one kept here is 0.1.8's at e13378e6; it follows every
-        # rewriter change on the branch this lands on
+        # rewriter change on the branch this lands on. Peanuts' masked_eor_guard came after it: the file it is checked against is the one before that
+        # (test_the_file_before_the_xor_guard_differs_only_there)
         name = 'patch_nso.py.e13378e630c8'   # dev 0.1.8's file (e13378e6, #481); 0.1.7's, patch_nso.py.54b9ce16465e, is #481's equivalent and stays
         equiv = REPO / 'dm/tools/rewriter_equiv' / name
         self.assertTrue(equiv.is_file())
         for before in ('6bc30f06074b', 'eaf706b807d5', '2590f2d24457'):   # the files before #164, before #177 and before #290
             self.assertFalse((REPO / f'dm/tools/rewriter_equiv/patch_nso.py.{before}').exists())
-        self.assertEqual(without_forks(SRC), equiv.read_text(encoding='utf-8'), f'{name} is not patch_nso.py without in_forks: the rewriter changed '
-                         'on the branch this is on; the equivalent is then its file (git show <its last commit>:dm/tools/patch_nso.py)')
+        self.assertEqual(without_forks(BEFORE_XOR.read_text(encoding='utf-8')), equiv.read_text(encoding='utf-8'), f'{name} is not patch_nso.py without in_forks: '
+                         'the rewriter changed on the branch this is on; the equivalent is then its file (git show <its last commit>:dm/tools/patch_nso.py)')
         self.assertIn(f'dm/tools/rewriter_equiv/{name}\t', (REPO / 'peanuts/upstream-unmarked.txt').read_text(encoding='utf-8'))
+
+    def test_the_file_before_the_xor_guard_differs_only_there(self):
+        # masked_eor_guard reads a jump only where every older recognizer gave up, so a module without that guard rewrites the same with the file before it.
+        # Every other change since that file is a rewriter change: the equivalent then follows it, as above
+        lines = SRC.split('\n')
+        b = next(i for i, l in enumerate(lines) if 'PEANUTS(upstream-candidate) begin' in l and 'XOR guard' in l)
+        e = next(i for i in range(b, len(lines)) if 'PEANUTS end' in lines[i])
+        ops = difflib.SequenceMatcher(None, BEFORE_XOR.read_text(encoding='utf-8').split('\n'), lines, autojunk=False).get_opcodes()
+        for tag, _, _, j1, j2 in ops:
+            if tag != 'equal': self.assertTrue(b <= j1 and j2 <= e + 1, f'patch_nso.py lines {j1 + 1}..{j2} changed outside the XOR guard: the rewriter changed')
+        self.assertIn(f'dm/tools/rewriter_equiv/{BEFORE_XOR.name}\t', (REPO / 'peanuts/upstream-unmarked.txt').read_text(encoding='utf-8'))
 
     def test_the_pack_script_runs_it_in_the_worker(self):
         pack = (REPO / 'scripts/pack_android.py').read_text(encoding='utf-8')

@@ -424,3 +424,4 @@ dm/games/01004BC0166CC000/shader_pairs.tsv	Generated vertex and pixel key pairs.
 dm/games/01004BC0166CC000/pso_pairs.tsv	Generated supplemental pipeline key pairs.
 dm/games/01004BC0166CC000/pso_manifest.tsv	Generated pipeline seed list.
 dm/games/01004BC0166CC000/bf_want.tsv	Generated shader auxiliary table.
+dm/tools/rewriter_equiv/patch_nso.py.03993acbd679	the rewriter file as it was before jump_masked_not read the XOR form of its guard (masked_eor_guard, Bookbound Brigade 1.0.2), kept byte for byte: the new form is tried only where every older recognizer gave up, so a module without that guard rewrites the same (Xenoblade Chronicles 3 v720896: every output of its three modules the same with both files, 2026-11-29); peanuts/tests/test_rewrite_forks.py checks patch_nso.py differs from it only inside the guard's PEANUTS span; scripts/pack_android.py EQUIV hashes it to count packs made with it as up to date; a marker would change the hash
