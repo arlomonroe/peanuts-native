@@ -5329,3 +5329,13 @@ The owner put five more games on the release list (2026-12-01), on Tier A eviden
 | `android/app/gradle.properties` | 1 | `nxGames` = the release titles (151) | `# PEANUTS:` comment line above the row |
 | `dm/tools/tests/test_android_frame_rate_games.py` | 1 | the five games' pinned caps, from the module's own harness | `# PEANUTS:` comment line above the rows |
 | `dm/games/<title ID>/README.md` (five) | 1 each | on the release list | `<!-- PEANUTS: ... -->` |
+
+### The Mac host links without Peanuts' audio pacing (2026-11-29)
+
+`hle_audren.c` refers weakly to `pn_audio_follow` (`dm/peanuts/peanuts_audiosync.c`), which the Mac host does not build. Apple's linker refuses an
+undefined weak reference, so `make dmhost` failed and `scripts/build_ipa_from_nsp.py --platform mac` could not boot a game. The link now lets it stay
+undefined, as it does `_vka_env_gen`.
+
+| File | Hunks | Change | Marker |
+|---|---|---|---|
+| `dm/host/Makefile` | 1 | `-Wl,-U,_pn_audio_follow` | `# PEANUTS:` |
