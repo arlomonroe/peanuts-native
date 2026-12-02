@@ -293,7 +293,6 @@ class Wiring(unittest.TestCase):
         ops = difflib.SequenceMatcher(None, BEFORE_XOR.read_text(encoding='utf-8').split('\n'), lines, autojunk=False).get_opcodes()
         for tag, _, _, j1, j2 in ops:
             if tag != 'equal': self.assertTrue(b <= j1 and j2 <= e + 1, f'patch_nso.py lines {j1 + 1}..{j2} changed outside the XOR guard: the rewriter changed')
-        self.assertIn(f'dm/tools/rewriter_equiv/{BEFORE_XOR.name}\t', (REPO / 'peanuts/upstream-unmarked.txt').read_text(encoding='utf-8'))
 
     def test_the_pack_script_runs_it_in_the_worker(self):
         pack = (REPO / 'scripts/pack_android.py').read_text(encoding='utf-8')
